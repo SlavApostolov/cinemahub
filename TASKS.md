@@ -8,13 +8,13 @@
 Each task has: **Goal**, **Learn**, **Done when**. Tick the box when merged.
 
 ## The split
-| Person A (you) – "Catalog side" | Person B (partner) – "Booking side" |
-|---|---|
-| Genre, Movie (the Many-to-Many) | Hall, Seat |
-| Customer | Screening |
-| Review | Booking + double-booking protection |
+| Person A (you) – "Catalog side"           | Person B (partner) – "Booking side"                 |
+| ----------------------------------------- | --------------------------------------------------- |
+| Genre, Movie (the Many-to-Many)           | Hall, Seat                                          |
+| Customer                                  | Screening                                           |
+| Review                                    | Booking + double-booking protection                 |
 | Swagger, validation, global error handler | @Query for free seats, concurrency integration test |
-| Unit tests for Movie/Review services | Unit tests for Booking service |
+| Unit tests for Movie/Review services      | Unit tests for Booking service                      |
 A does more *breadth* (simpler tasks), B does the *hardest* logic. Both write README parts + ER diagram together.
 If it feels unfair later, A takes the free-seats @Query.
 
@@ -27,7 +27,7 @@ are changed only in small, separate PRs that are merged quickly.
 - [ ] **0.1 (A)** Clone repo, generate project at start.spring.io, push on branch `setup/skeleton`, PR, merge.
   - Learn: what Maven/pom.xml is, what a Spring Boot starter is, git branch/PR basics.
   - Done when: `main` contains pom.xml, `CinemaHubApplication`, and the empty packages (controller, service, repository, entity, dto, mapper, config, exception – add a `package-info.java` or `.gitkeep` so Git keeps them).
-- [ ] **0.2 (B)** Install JDK 25, IntelliJ, PostgreSQL; create DB `cinemahub`; clone repo.
+- [ ] **0.2 (B)** Install JDK 24, IntelliJ, PostgreSQL; create DB `cinemahub`; clone repo.
 - [ ] **0.3 (A+B)** `application.properties` reads DB user/password from environment variables; app starts and connects.
   - Learn: JDBC URL, `spring.jpa.hibernate.ddl-auto=update`, `spring.jpa.show-sql=true`.
   - Done when: both of you run the app locally with no errors.
@@ -89,10 +89,10 @@ Same pattern for each entity – learn it once with Genre/Hall, then repeat.
 - [ ] **AB13** Final check: fresh clone -> `./mvnw test` passes -> app runs. Send link + faculty numbers.
 
 ## Suggested calendar
-| Dates | A | B |
-|---|---|---|
-| until 27 Nov | 0.1, 0.3 only (study for Test 1) | 0.2, 0.3 |
-| 28 Nov – 6 Dec | A1–A4 | B1–B3 |
-| 7 – 20 Dec | A5 (then A6/A7 if time) | B4, B5 – mostly Test 2 prep |
-| 21 Dec – 3 Jan | A8–A10 | B6–B9 |
-| 4 – 12 Jan | A11–A13, AB12 | B10, B11, AB13 |
+| Dates          | A                                | B                           |
+| -------------- | -------------------------------- | --------------------------- |
+| until 27 Nov   | 0.1, 0.3 only (study for Test 1) | 0.2, 0.3                    |
+| 28 Nov – 6 Dec | A1–A4                            | B1–B3                       |
+| 7 – 20 Dec     | A5 (then A6/A7 if time)          | B4, B5 – mostly Test 2 prep |
+| 21 Dec – 3 Jan | A8–A10                           | B6–B9                       |
+| 4 – 12 Jan     | A11–A13, AB12                    | B10, B11, AB13              |
