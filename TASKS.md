@@ -1,98 +1,115 @@
-# CinemaHub – Task board (learn-by-doing)
+# CinemaHub – Roadmap (learn-by-doing)
+
+Team: **Slav** (first half) and **Aram** (second half).
+Final deadline: **16.01.2027**. Our target for sending the link: **12.01.2027**.
 
 ## How we work
-1. You do a task **yourself** (Google, Baeldung, docs, BroCode are all fine).
-2. Commit on a branch -> tell Claude "review task X" -> Claude reads your code and lists what is missing/wrong
-   and explains WHY. Claude does not hand over finished code unless you are stuck after trying.
-3. Fix the gaps, open a Pull Request, your partner reviews it, merge to `main`.
-Each task has: **Goal**, **Learn**, **Done when**. Tick the box when merged.
+1. Do a task **yourself** (Google, Baeldung, docs, videos are all fine).
+2. One branch per task, made from `dev`. Commit and push.
+3. Ask for a review ("review task A3"), fix the gaps.
+4. Open a Pull Request into `dev`. The **other person reads it** (so both understand all the code), then merge.
+5. Tick the box when merged.
 
 ## The split
-| Person A (you) – "Catalog side"           | Person B (partner) – "Booking side"                 |
-| ----------------------------------------- | --------------------------------------------------- |
-| Genre, Movie (the Many-to-Many)           | Hall, Seat                                          |
-| Customer                                  | Screening                                           |
-| Review                                    | Booking + double-booking protection                 |
-| Swagger, validation, global error handler | @Query for free seats, concurrency integration test |
-| Unit tests for Movie/Review services      | Unit tests for Booking service                      |
-A does more *breadth* (simpler tasks), B does the *hardest* logic. Both write README parts + ER diagram together.
-If it feels unfair later, A takes the free-seats @Query.
 
-Rule to avoid merge conflicts: **only touch your own entities/files**. Shared files (pom.xml, application.properties)
-are changed only in small, separate PRs that are merged quickly.
+| | Slav – Half 1: foundation + catalog | Aram – Half 2: booking + delivery |
+|---|---|---|
+| When | now → **21 Dec** | **22 Dec → 10 Jan** |
+| Entities | Genre, Movie, Customer, Review | Hall, Seat, Screening, Booking |
+| Relations | Many-to-Many, Many-to-One | Many-to-One |
+| Custom `@Query` | top-rated movies | free seats of a screening |
+| Cross-cutting | validation, global error handler | Swagger/OpenAPI |
+| Tests | unit tests (Movie, Review) | unit tests (Booking) + **concurrency integration test** |
+| Delivery | setup and configuration (done) | README, ER diagram, sample data, final check |
+| Rough effort | ~35 hours | ~35 hours |
+
+The effort numbers are estimates. Half 1 has more tasks, Half 2 has the harder ones.
 
 ---
 
-## Phase 0 – Setup (finish by ~22 Nov, before Test 1 crunch)
-- [ ] **0.1 (A)** Clone repo, generate project at start.spring.io, push on branch `setup/skeleton`, PR, merge.
-  - Learn: what Maven/pom.xml is, what a Spring Boot starter is, git branch/PR basics.
-  - Done when: `main` contains pom.xml, `CinemaHubApplication`, and the empty packages (controller, service, repository, entity, dto, mapper, config, exception – add a `package-info.java` or `.gitkeep` so Git keeps them).
-- [ ] **0.2 (B)** Install JDK 24, IntelliJ, PostgreSQL; create DB `cinemahub`; clone repo.
-- [ ] **0.3 (A+B)** `application.properties` reads DB user/password from environment variables; app starts and connects.
-  - Learn: JDBC URL, `spring.jpa.hibernate.ddl-auto=update`, `spring.jpa.show-sql=true`.
-  - Done when: both of you run the app locally with no errors.
-- [ ] **0.4 (A)** Add `application-test.properties` with H2 and a test `CinemaHubApplicationTests` that loads the context.
+## Done already
+- [x] **0.1** Project skeleton (Spring Initializr), Java 24
+- [x] **0.3** PostgreSQL connection through `DB_PASSWORD`
+- [x] **0.4** H2 test profile
 
-## Phase 1 – Entities + repositories (28 Nov – 6 Dec)
-**A**
-- [ ] **A1** `Genre` entity (id, name unique) + `GenreRepository`.
-  - Learn: `@Entity`, `@Id`, `@GeneratedValue`, `JpaRepository`.
-- [ ] **A2** `Movie` entity (title, description, durationMin, releaseYear) + `MovieRepository`.
-- [ ] **A3** Many-to-Many Movie <-> Genre.
-  - Learn: `@ManyToMany`, `@JoinTable`, owning side vs. `mappedBy`, why `Set` not `List`.
-  - Done when: Hibernate creates `movie_genre` table; a small test saves a movie with 2 genres.
-- [ ] **A4** `Customer` entity (name, email unique) + repository.
+---
 
-**B**
-- [ ] **B1** `Hall` entity (name, rows, seatsPerRow) + repository.
-- [ ] **B2** `Seat` entity (rowNo, seatNo) Many-to-One -> Hall.
-  - Learn: `@ManyToOne`, `@JoinColumn`, `fetch = LAZY`, unique constraint (hall, row, seat).
-- [ ] **B3** *(after A2 is merged)* `Screening` entity (startTime, price) Many-to-One -> Movie and -> Hall.
+# HALF 1 – Slav
 
-## Phase 2 – DTO, Mapper, Service, Controller for your entities (7 – 20 Dec, light work: Test 2 prep!)
-Same pattern for each entity – learn it once with Genre/Hall, then repeat.
-**A**
-- [ ] **A5** Genre: `GenreRequest`/`GenreResponse` DTOs (Java `record`), mapper, `GenreService`, `GenreController` (GET all, GET by id, POST, PUT, DELETE).
-  - Learn: why we never return entities directly, `@RestController`, `@RequestMapping`, `@PathVariable`, `@RequestBody`, `ResponseEntity`, HTTP status codes.
-  - Done when: you can call all endpoints from Postman/curl.
-- [ ] **A6** Movie CRUD (request carries `genreIds`, response shows genre names).
-- [ ] **A7** Customer CRUD.
+### Milestone 1 – Data model (by 6 Dec)
+- [ ] **A1** `Genre` entity + `GenreRepository` + `GenreRepositoryTest` *(in progress)*
+  - Why: first table; the pattern every other entity repeats.
+  - Done when: both tests pass. The test file lives under `src/test/java`.
+- [ ] **A2** `Movie` entity (title, description, durationMin, releaseYear) + repository
+  - Why: the centre of the system; screenings and reviews point to it.
+- [ ] **A3** Many-to-Many Movie <-> Genre
+  - Why: required by the assignment.
+  - Learn: `@ManyToMany`, `@JoinTable`, owning side, why `Set`.
+  - Done when: a test saves a movie with 2 genres.
+- [ ] **A4** `Customer` entity (name, email unique) + repository
+  - Why: reviews and (later) bookings belong to a customer.
 
-**B**
-- [ ] **B4** Hall CRUD; creating a Hall also generates its Seats (rows x seatsPerRow).
-- [ ] **B5** Screening CRUD (create validates movie + hall exist).
+### Milestone 2 – REST API (by 13 Dec)
+- [ ] **A5** Genre CRUD: DTOs (`record`), mapper, service, controller
+  - Why: the layer separation is graded; learn it on the smallest entity.
+  - Done when: GET all, GET one, POST, PUT, DELETE work from Postman/curl.
+- [ ] **A6** `GlobalExceptionHandler` (`@RestControllerAdvice`): 404, 400, 409, 500 with one JSON error format; add `@Valid` rules to Genre
+  - Why: required; done early so every later endpoint (and Aram's) reuses it.
+- [ ] **A7** Movie CRUD (request carries `genreIds`, response shows genre names) + validation
+  - Why: shows how relations look through DTOs.
+- [ ] **A8** Customer CRUD + validation (`@NotBlank`, `@Email`)
+  - Why: Aram needs customers to create bookings.
 
-## Phase 3 – Business logic (21 Dec – 3 Jan)
-**A**
-- [ ] **A8** `Review` entity (stars 1–5, text) Many-to-One -> Movie and -> Customer; endpoints to add/list reviews of a movie.
-- [ ] **A9** Custom `@Query` #1: top-rated movies (average stars, min N reviews). Also search movies by title/genre.
-  - Learn: JPQL vs. SQL, `@Param`, `GROUP BY`, `AVG`.
-- [ ] **A10** Validation: `@Valid`, `@NotBlank`, `@Size`, `@Min/@Max`, `@Email` on all your request DTOs.
+### Milestone 3 – Features and tests (by 21 Dec)
+- [ ] **A9** `Review` (stars 1–5, text) Many-to-One -> Movie and Customer; add/list reviews of a movie
+  - Why: a second Many-to-One and real functionality.
+- [ ] **A10** Custom `@Query`: top-rated movies (average stars, min N reviews)
+  - Why: required custom query. Learn: JPQL, `AVG`, `GROUP BY`, `HAVING`.
+- [ ] **A11** Unit tests (JUnit 5 + Mockito) for Movie and Review services
+  - Why: required automated tests; proves your half works.
+- [ ] **A12** **Handover** (checklist below)
 
-**B**
-- [ ] **B6** `Booking` entity (status CONFIRMED/CANCELLED, createdAt) -> Screening, Seat, Customer; **unique (screening, seat)**.
-- [ ] **B7** `BookingService.book(...)` with `@Transactional`: reject if screening started, reject if seat taken (HTTP 409).
-  - Learn: transactions, `DataIntegrityViolationException`, race conditions.
-- [ ] **B8** Cancel booking (frees the seat).
-- [ ] **B9** Custom `@Query` #2: free seats of a screening.
-  - Learn: subquery / `NOT EXISTS` / LEFT JOIN.
+## Handover checklist (21 Dec)
+- [ ] All A tasks merged into `dev`, then `dev` merged into `main`
+- [ ] Fresh clone: `./mvnw test` ends in BUILD SUCCESS
+- [ ] App starts on PostgreSQL and all your endpoints work
+- [ ] README: how to run it and a list of your endpoints
+- [ ] 1-hour call: Slav explains the layers, error handling and tests to Aram
 
-## Phase 4 – Quality (4 – 12 Jan)
-- [ ] **A11** `@RestControllerAdvice` `GlobalExceptionHandler`: 404 (not found), 400 (validation errors list), 409 (conflict), 500 (fallback); consistent JSON error body.
-  - B then adds their own `SeatAlreadyBookedException` etc. in a small PR.
-- [ ] **A12** Swagger/OpenAPI: springdoc dependency, `OpenApiConfig` (title/description), `@Operation` + `@Tag` on controllers.
-- [ ] **A13** Unit tests (JUnit 5 + Mockito) for Movie and Review services.
-- [ ] **B10** Unit tests for BookingService (happy path, seat taken, past screening).
-- [ ] **B11** **Integration test**: `@SpringBootTest`, N threads (`ExecutorService` + `CountDownLatch`) book the same seat -> exactly 1 success, rest get conflict.
-  - Learn: threads from the Test 2 lectures – this is the exact same material.
-- [ ] **AB12** README (run, DB setup, Swagger link, business-logic explanation), ER diagram in `docs/`, `data.sql` sample data.
-- [ ] **AB13** Final check: fresh clone -> `./mvnw test` passes -> app runs. Send link + faculty numbers.
+---
 
-## Suggested calendar
-| Dates          | A                                | B                           |
-| -------------- | -------------------------------- | --------------------------- |
-| until 27 Nov   | 0.1, 0.3 only (study for Test 1) | 0.2, 0.3                    |
-| 28 Nov – 6 Dec | A1–A4                            | B1–B3                       |
-| 7 – 20 Dec     | A5 (then A6/A7 if time)          | B4, B5 – mostly Test 2 prep |
-| 21 Dec – 3 Jan | A8–A10                           | B6–B9                       |
-| 4 – 12 Jan     | A11–A13, AB12                    | B10, B11, AB13              |
+# HALF 2 – Aram
+
+**Before 22 Dec (anytime):** install JDK 24+ and PostgreSQL, create database `cinemahub`,
+clone the repo, run `./mvnw test`, set the `DB_PASSWORD` environment variable.
+Review Slav's Pull Requests – that is how you learn the patterns you will reuse.
+B1 and B2 depend on nothing, so they can be done early.
+
+### Milestone 4 – Halls and screenings (by 27 Dec)
+- [ ] **B1** `Hall` entity (name, rows, seatsPerRow) + repository
+- [ ] **B2** `Seat` entity (rowNo, seatNo) Many-to-One -> Hall; unique (hall, row, seat)
+- [ ] **B3** Hall CRUD; creating a hall also generates its seats
+- [ ] **B4** `Screening` entity (startTime, price) -> Movie and Hall; CRUD with checks that both exist
+
+### Milestone 5 – Booking: the business process (by 3 Jan)
+- [ ] **B5** `Booking` (status CONFIRMED/CANCELLED, createdAt) -> Screening, Seat, Customer; the database must refuse two active bookings for one seat
+- [ ] **B6** `BookingService.book(...)` with `@Transactional`: reject past screenings, reject a seat from another hall, reject a taken seat (HTTP 409)
+- [ ] **B7** Cancel a booking so the seat can be booked again
+  - Watch out: a plain unique (screening, seat) constraint also blocks rebooking a cancelled seat.
+    Decide how to solve it (delete the row, or a different constraint) and be ready to explain.
+- [ ] **B8** Custom `@Query`: free seats of a screening
+
+### Milestone 6 – Quality and delivery (by 10 Jan)
+- [ ] **B9** Unit tests for `BookingService`
+- [ ] **B10** **Integration test**: several threads book the same seat -> exactly one succeeds
+- [ ] **B11** Swagger/OpenAPI (springdoc) for all controllers
+- [ ] **B12** README (business logic explained), ER diagram in `docs/`, `data.sql` sample data
+
+---
+
+## Together (11–12 Jan)
+- [ ] Fresh clone: tests pass, app runs, Swagger opens
+- [ ] `dev` merged into `main`
+- [ ] Each explains the **other half** to the other (the teacher may ask either of us)
+- [ ] Send the repo link and faculty numbers
+- 13–16 Jan: buffer for fixes
