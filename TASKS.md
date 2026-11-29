@@ -12,16 +12,16 @@ Final deadline: **16.01.2027**. Our target for sending the link: **12.01.2027**.
 
 ## The split
 
-| | Slav – Half 1: foundation + catalog | Aram – Half 2: booking + delivery |
-|---|---|---|
-| When | now → **21 Dec** | **22 Dec → 10 Jan** |
-| Entities | Genre, Movie, Customer, Review | Hall, Seat, Screening, Booking |
-| Relations | Many-to-Many, Many-to-One | Many-to-One |
-| Custom `@Query` | top-rated movies | free seats of a screening |
-| Cross-cutting | validation, global error handler | Swagger/OpenAPI |
-| Tests | unit tests (Movie, Review) | unit tests (Booking) + **concurrency integration test** |
-| Delivery | setup and configuration (done) | README, ER diagram, sample data, final check |
-| Rough effort | ~35 hours | ~35 hours |
+|                 | Slav – Half 1: foundation + catalog | Aram – Half 2: booking + delivery                       |
+| --------------- | ----------------------------------- | ------------------------------------------------------- |
+| When            | now → **21 Dec**                    | **22 Dec → 10 Jan**                                     |
+| Entities        | Genre, Movie, Customer, Review      | Hall, Seat, Screening, Booking                          |
+| Relations       | Many-to-Many, Many-to-One           | Many-to-One                                             |
+| Custom `@Query` | top-rated movies                    | free seats of a screening                               |
+| Cross-cutting   | validation, global error handler    | Swagger/OpenAPI                                         |
+| Tests           | unit tests (Movie, Review)          | unit tests (Booking) + **concurrency integration test** |
+| Delivery        | setup and configuration (done)      | README, ER diagram, sample data, final check            |
+| Rough effort    | ~35 hours                           | ~35 hours                                               |
 
 The effort numbers are estimates. Half 1 has more tasks, Half 2 has the harder ones.
 
@@ -37,7 +37,7 @@ The effort numbers are estimates. Half 1 has more tasks, Half 2 has the harder o
 # HALF 1 – Slav
 
 ### Milestone 1 – Data model (by 6 Dec)
-- [ ] **A1** `Genre` entity + `GenreRepository` + `GenreRepositoryTest` *(in progress)*
+- [x] **A1** `Genre` entity + `GenreRepository` + `GenreRepositoryTest` *(in progress)*
   - Why: first table; the pattern every other entity repeats.
   - Done when: both tests pass. The test file lives under `src/test/java`.
 - [ ] **A2** `Movie` entity (title, description, durationMin, releaseYear) + repository
