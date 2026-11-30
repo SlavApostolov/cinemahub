@@ -42,7 +42,7 @@ The effort numbers are estimates. Half 1 has more tasks, Half 2 has the harder o
   - Done when: both tests pass. The test file lives under `src/test/java`.
 - [x] **A2** `Movie` entity (title, description, durationMin, releaseYear) + repository
   - Why: the centre of the system; screenings and reviews point to it.
-- [ ] **A3** Many-to-Many Movie <-> Genre
+- [x] **A3** Many-to-Many Movie <-> Genre
   - Why: required by the assignment.
   - Learn: `@ManyToMany`, `@JoinTable`, owning side, why `Set`.
   - Done when: a test saves a movie with 2 genres.
