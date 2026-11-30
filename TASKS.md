@@ -37,10 +37,10 @@ The effort numbers are estimates. Half 1 has more tasks, Half 2 has the harder o
 # HALF 1 – Slav
 
 ### Milestone 1 – Data model (by 6 Dec)
-- [x] **A1** `Genre` entity + `GenreRepository` + `GenreRepositoryTest` *(in progress)*
+- [x] **A1** `Genre` entity + `GenreRepository` + `GenreRepositoryTest`
   - Why: first table; the pattern every other entity repeats.
   - Done when: both tests pass. The test file lives under `src/test/java`.
-- [ ] **A2** `Movie` entity (title, description, durationMin, releaseYear) + repository
+- [x] **A2** `Movie` entity (title, description, durationMin, releaseYear) + repository
   - Why: the centre of the system; screenings and reviews point to it.
 - [ ] **A3** Many-to-Many Movie <-> Genre
   - Why: required by the assignment.

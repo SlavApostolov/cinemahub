@@ -1,5 +1,6 @@
 package com.cinemahub.repository;
 
+import com.cinemahub.entity.Genre;
 import com.cinemahub.entity.Movie;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,17 +18,40 @@ class MovieRepositoryTest {
 
     @Test
     void savedMovieCanBeFoundById() {
-        // prepare
         Movie movie = new Movie();
         movie.setTitle("Inception");
         movie.setDurationMin(148);
         movie.setReleaseYear(2010);
 
-        // act
         Movie saved = movieRepository.save(movie);
         Movie found = movieRepository.findById(saved.getId()).orElseThrow();
 
-        // check
         assertEquals("Inception", found.getTitle());
+    }
+
+    @Autowired
+    private GenreRepository genreRepository;
+
+    @Test
+    void movieCanHaveTwoGenres() {
+        Genre action = new Genre();
+        action.setName("Action");
+        action = genreRepository.save(action);
+
+        Genre sciFi = new Genre();
+        sciFi.setName("Sci-Fi");
+        sciFi = genreRepository.save(sciFi);
+
+        Movie movie = new Movie();
+        movie.setTitle("Inception");
+        movie.setDurationMin(148);
+        movie.setReleaseYear(2010);
+        movie.getGenres().add(action);
+        movie.getGenres().add(sciFi);
+
+        Movie saved = movieRepository.saveAndFlush(movie);
+        Movie found = movieRepository.findById(saved.getId()).orElseThrow();
+
+        assertEquals(2, found.getGenres().size());
     }
 }
