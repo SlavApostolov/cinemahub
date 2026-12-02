@@ -46,7 +46,7 @@ The effort numbers are estimates. Half 1 has more tasks, Half 2 has the harder o
   - Why: required by the assignment.
   - Learn: `@ManyToMany`, `@JoinTable`, owning side, why `Set`.
   - Done when: a test saves a movie with 2 genres.
-- [ ] **A4** `Customer` entity (name, email unique) + repository
+- [x] **A4** `Customer` entity (name, email unique) + repository
   - Why: reviews and (later) bookings belong to a customer.
 
 ### Milestone 2 – REST API (by 13 Dec)
