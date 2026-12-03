@@ -64,4 +64,51 @@ class GenreControllerTest {
         mockMvc.perform(delete("/api/genres/" + id))
                 .andExpect(status().isNoContent());
     }
+
+    @Test
+    void missingGenreReturns404() throws Exception {
+        mockMvc.perform(get("/api/genres/999999"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.message").value("Genre with id 999999 was not found"));
+    }
+
+    @Test
+    void blankNameReturns400() throws Exception {
+        mockMvc.perform(post("/api/genres")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"  \"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.message").value("name: must not be blank"));
+    }
+
+    @Test
+    void brokenJsonReturns400() throws Exception {
+        mockMvc.perform(post("/api/genres")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{not json"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+    }
+
+    @Test
+    void duplicateNameReturns409() throws Exception {
+        mockMvc.perform(post("/api/genres")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"Horror\"}"))
+                .andExpect(status().isCreated());
+
+        mockMvc.perform(post("/api/genres")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"Horror\"}"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.status").value(409));
+    }
+
+    @Test
+    void unknownUrlReturns404NotServerError() throws Exception {
+        mockMvc.perform(get("/api/does-not-exist"))
+                .andExpect(status().isNotFound());
+    }
 }
