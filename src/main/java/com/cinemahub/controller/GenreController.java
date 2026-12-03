@@ -3,6 +3,7 @@ package com.cinemahub.controller;
 import com.cinemahub.dto.GenreRequest;
 import com.cinemahub.dto.GenreResponse;
 import com.cinemahub.service.GenreService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -38,12 +39,12 @@ public class GenreController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public GenreResponse create(@RequestBody GenreRequest request) {
+    public GenreResponse create(@Valid @RequestBody GenreRequest request) {
         return genreService.create(request);
     }
 
     @PutMapping("/{id}")
-    public GenreResponse update(@PathVariable Long id, @RequestBody GenreRequest request) {
+    public GenreResponse update(@PathVariable Long id, @Valid @RequestBody GenreRequest request) {
         return genreService.update(id, request);
     }
 
