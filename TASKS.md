@@ -53,7 +53,7 @@ The effort numbers are estimates. Half 1 has more tasks, Half 2 has the harder o
 - [x] **A5** Genre CRUD: DTOs (`record`), mapper, service, controller
   - Why: the layer separation is graded; learn it on the smallest entity.
   - Done when: GET all, GET one, POST, PUT, DELETE work from Postman/curl.
-- [ ] **A6** `GlobalExceptionHandler` (`@RestControllerAdvice`): 404, 400, 409, 500 with one JSON error format; add `@Valid` rules to Genre
+- [x] **A6** `GlobalExceptionHandler` (`@RestControllerAdvice`): 404, 400, 409, 500 with one JSON error format; add `@Valid` rules to Genre
   - Why: required; done early so every later endpoint (and Aram's) reuses it.
 - [ ] **A7** Movie CRUD (request carries `genreIds`, response shows genre names) + validation
   - Why: shows how relations look through DTOs.
