@@ -55,7 +55,7 @@ The effort numbers are estimates. Half 1 has more tasks, Half 2 has the harder o
   - Done when: GET all, GET one, POST, PUT, DELETE work from Postman/curl.
 - [x] **A6** `GlobalExceptionHandler` (`@RestControllerAdvice`): 404, 400, 409, 500 with one JSON error format; add `@Valid` rules to Genre
   - Why: required; done early so every later endpoint (and Aram's) reuses it.
-- [ ] **A7** Movie CRUD (request carries `genreIds`, response shows genre names) + validation
+- [x] **A7** Movie CRUD (request carries `genreIds`, response shows genre names) + validation
   - Why: shows how relations look through DTOs.
 - [ ] **A8** Customer CRUD + validation (`@NotBlank`, `@Email`)
   - Why: Aram needs customers to create bookings.
