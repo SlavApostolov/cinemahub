@@ -61,7 +61,7 @@ The effort numbers are estimates. Half 1 has more tasks, Half 2 has the harder o
   - Why: Aram needs customers to create bookings.
 
 ### Milestone 3 – Features and tests (by 21 Dec)
-- [ ] **A9** `Review` (stars 1–5, text) Many-to-One -> Movie and Customer; add/list reviews of a movie
+- [x] **A9** `Review` (stars 1–5, text) Many-to-One -> Movie and Customer; add/list reviews of a movie
   - Why: a second Many-to-One and real functionality.
 - [ ] **A10** Custom `@Query`: top-rated movies (average stars, min N reviews)
   - Why: required custom query. Learn: JPQL, `AVG`, `GROUP BY`, `HAVING`.

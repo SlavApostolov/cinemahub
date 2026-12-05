@@ -1,5 +1,6 @@
 package com.cinemahub.service;
 
+import com.cinemahub.dto.MovieRatingResponse;
 import com.cinemahub.dto.MovieRequest;
 import com.cinemahub.dto.MovieResponse;
 import com.cinemahub.entity.Genre;
@@ -8,6 +9,8 @@ import com.cinemahub.exception.ResourceNotFoundException;
 import com.cinemahub.mapper.MovieMapper;
 import com.cinemahub.repository.GenreRepository;
 import com.cinemahub.repository.MovieRepository;
+import com.cinemahub.repository.ReviewRepository;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,14 +24,28 @@ public class MovieService {
 
     private final MovieRepository movieRepository;
     private final GenreRepository genreRepository;
+    private final ReviewRepository reviewRepository;
     private final MovieMapper movieMapper;
 
     public MovieService(MovieRepository movieRepository,
                         GenreRepository genreRepository,
+                        ReviewRepository reviewRepository,
                         MovieMapper movieMapper) {
         this.movieRepository = movieRepository;
         this.genreRepository = genreRepository;
+        this.reviewRepository = reviewRepository;
         this.movieMapper = movieMapper;
+    }
+
+    @Transactional(readOnly = true)
+    public List<MovieRatingResponse> findTopRated(int minReviews, int limit) {
+        return reviewRepository.findTopRatedMovies(minReviews, PageRequest.of(0, limit)).stream()
+                .map(rating -> new MovieRatingResponse(
+                        rating.movieId(),
+                        rating.title(),
+                        Math.round(rating.averageStars() * 10) / 10.0,
+                        rating.reviewCount()))
+                .toList();
     }
 
     @Transactional(readOnly = true)
