@@ -57,7 +57,7 @@ The effort numbers are estimates. Half 1 has more tasks, Half 2 has the harder o
   - Why: required; done early so every later endpoint (and Aram's) reuses it.
 - [x] **A7** Movie CRUD (request carries `genreIds`, response shows genre names) + validation
   - Why: shows how relations look through DTOs.
-- [ ] **A8** Customer CRUD + validation (`@NotBlank`, `@Email`)
+- [x] **A8** Customer CRUD + validation (`@NotBlank`, `@Email`)
   - Why: Aram needs customers to create bookings.
 
 ### Milestone 3 – Features and tests (by 21 Dec)
