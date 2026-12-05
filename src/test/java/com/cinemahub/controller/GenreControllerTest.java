@@ -111,4 +111,11 @@ class GenreControllerTest {
         mockMvc.perform(get("/api/does-not-exist"))
                 .andExpect(status().isNotFound());
     }
+
+    @Test
+    void nonNumericIdReturns400() throws Exception {
+        mockMvc.perform(get("/api/genres/abc"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Parameter 'id' has an invalid value"));
+    }
 }
