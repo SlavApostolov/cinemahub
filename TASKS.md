@@ -63,7 +63,7 @@ The effort numbers are estimates. Half 1 has more tasks, Half 2 has the harder o
 ### Milestone 3 – Features and tests (by 21 Dec)
 - [x] **A9** `Review` (stars 1–5, text) Many-to-One -> Movie and Customer; add/list reviews of a movie
   - Why: a second Many-to-One and real functionality.
-- [ ] **A10** Custom `@Query`: top-rated movies (average stars, min N reviews)
+- [x] **A10** Custom `@Query`: top-rated movies (average stars, min N reviews)
   - Why: required custom query. Learn: JPQL, `AVG`, `GROUP BY`, `HAVING`.
 - [ ] **A11** Unit tests (JUnit 5 + Mockito) for Movie and Review services
   - Why: required automated tests; proves your half works.
