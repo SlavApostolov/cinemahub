@@ -65,7 +65,7 @@ The effort numbers are estimates. Half 1 has more tasks, Half 2 has the harder o
   - Why: a second Many-to-One and real functionality.
 - [x] **A10** Custom `@Query`: top-rated movies (average stars, min N reviews)
   - Why: required custom query. Learn: JPQL, `AVG`, `GROUP BY`, `HAVING`.
-- [ ] **A11** Unit tests (JUnit 5 + Mockito) for Movie and Review services
+- [x] **A11** Unit tests (JUnit 5 + Mockito) for Movie and Review services
   - Why: required automated tests; proves your half works.
 - [ ] **A12** **Handover** (checklist below)
 
